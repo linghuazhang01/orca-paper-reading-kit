@@ -135,6 +135,9 @@ echo "== 前置依赖（只检查，不自动安装）"
 need() { # 名称 命令 用途 安装提示
 	if command -v "$2" >/dev/null 2>&1; then ok "$1: $(command -v "$2")  — $3"; else bad "$1 未安装 — $3。安装: $4"; fi
 }
+optional() { # 同上；缺失时只提示，不算问题
+	if command -v "$2" >/dev/null 2>&1; then ok "$1: $(command -v "$2")  — $3"; else warn "$1 未安装（可选）— $3。需要时安装: $4"; fi
+}
 if command -v python3 >/dev/null && python3 -c 'import sys; sys.exit(sys.version_info < (3, 9))'; then
 	ok "Python $(python3 -c 'import platform; print(platform.python_version())') — 阅读器、skills 脚本"
 else
@@ -143,10 +146,10 @@ fi
 need git git "克隆本仓库" "xcode-select --install"
 need "Codex CLI" codex "Orca 代理、学术专家机器人、阅读器问答" "npm install -g @openai/codex，然后运行 codex login"
 need "Claude Code" claude "Orca 代理、阅读器问答（可选）" "curl -fsSL https://claude.ai/install.sh | bash，然后运行 claude auth login"
-need Node.js node "web 检索 MCP、Obsidian MCP（npx）" "brew install node"
-need uv uv "安装 Zotero MCP" "brew install uv"
+optional Node.js node "网页检索 MCP（可选：Obsidian MCP）；代理自带联网搜索时可不装" "brew install node"
+optional uv uv "只给可选的 Zotero MCP 用" "brew install uv"
 need pdftotext pdftotext "阅读器问答检索相关页（可选）、精读取文" "brew install poppler"
 need pdfinfo pdfinfo "research-wiki 入库时核对页数（可选）" "brew install poppler"
 need pandoc pandoc "精读报告 Markdown 转 PDF" "brew install pandoc"
 need xelatex xelatex "精读报告中文 PDF 排版" "brew install --cask mactex-no-gui"
-echo "完成。"
+echo "完成。（✗ 表示缺少会影响对应功能的工具，! 表示可选项；检查本身不会因缺少依赖而失败）"

@@ -35,6 +35,7 @@ scripts/start-reader.sh --port 18780
 - PDF 翻页、缩放、适宽、当前页查找；选中文字后可直接拿去提问。
 - 打开论文不会创建笔记；编辑后自动保存，也可以按 ⌘S。笔记为 UTF-8，最大 2 MiB。
 - 多个窗口改同一篇笔记时，过期版本的保存会被拒绝，界面让你在编辑区版本和磁盘版本之间选择。写入时对目录加锁并原子替换文件（外部编辑器不遵守这个锁，避免同时写）。
+- 窄屏（≤1030px）为单栏：书库和笔记/问答以覆盖层打开；触屏（`pointer: coarse`）下工具栏按钮放大到 40px 高。手机 / 平板通过 Orca Mobile 使用的方法见仓库根目录 README 的“在手机 / 平板上使用”。
 - 安全：只接受本机同源请求，检查 Host / Origin / Sec-Fetch-Site，写请求需要专用请求头，拒绝符号链接，不提供目录浏览。没有用户鉴权，只在可信的个人电脑上运行。
 
 ## 问答（可选）
@@ -61,6 +62,7 @@ python3 -B -m unittest discover -s tests -p 'test_*.py' -v
 python3 -B -m unittest discover -s tests -p sources_smoke.py -v   # 来源管理、新标签、阅读位置、同名笔记隔离（模拟选择器）
 python3 -B -m unittest discover -s tests -p ui_smoke.py -v        # 模型选择、历史隔离、设置持久化（模拟接口）
 python3 -B tests/viewer_smoke.py                                  # PDF 渲染、翻页、选区（生成的样例 PDF）
+python3 -B -m unittest discover -s tests -p mobile_smoke.py -v    # iPhone / iPad 视口与触屏：布局、选区、笔记、问答（模拟回答）
 ```
 
 ## 问答 API

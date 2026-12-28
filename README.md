@@ -14,6 +14,7 @@
 | `daily-domain-papers` | skill | 按 `domains.json` 订阅的主题联网检索新论文，核实首发日期与原文，去重后写中文日报 `reports/YYYY-MM-DD.md` 和台账 `search/daily/papers.tsv`；支持补查、临时查询、“精读第 N 篇”转交。候选论文不会自动入库。 |
 | `paper-deep-reader` | skill | 单篇精读：研究定位、动机、方法（含公式与例子）、实验逐图表解读、延伸方向、逐页全文翻译；交付 `report.md`、`report.pdf`、`assets/` 图片和 ZIP。 |
 | 论文阅读器 | `scripts/start-reader.sh` | 本机网页阅读器：PDF 渲染（自带 PDF.js）、选中文字定位、中文界面、Markdown 笔记自动保存与冲突处理、多目录书库、接 Codex / Claude CLI 的问答。只监听 127.0.0.1，后端只用 Python 标准库。详见 [paper-reader/README.md](paper-reader/README.md)。 |
+| 在手机 / 平板上用阅读器 | Orca Mobile | 阅读器仍只在 Mac 上监听 127.0.0.1；在 Mac 的 Orca 内置浏览器里打开它，手机通过 Orca Mobile 远程查看和操作这个标签。阅读器有窄屏单栏布局，触屏下按钮更大。见[在手机 / 平板上使用](#在手机--平板上使用)。 |
 | 学术专家机器人模板 | `bot/SOUL.template.md` | Orca 机器人的身份与工作规则模板（已去掉个人路径）。 |
 | MCP 配置模板（可选） | `mcp/` | 网页检索（`mcp/web-tools`，SearXNG 搜索 + Jina Reader 读网页），给没有自带联网搜索的代理用；Zotero（`zotero-mcp`）和 Obsidian 笔记库（`@bitbonsai/mcpvault`），只在你要求把文献同步到 Zotero / Obsidian 时用到。全部是 Claude Code / Codex 配置示例，用占位符。 |
 | arXiv 检索脚本 | `tools/search_arxiv.py` | arXiv 网页高级检索，按查询文件批量检索、逐页缓存、中断后续跑，汇总成 JSON。可给日报做补充检索。 |
@@ -183,6 +184,72 @@ scripts/start-reader.sh --open        # http://127.0.0.1:18764/
 
 或在 Finder 里双击 `scripts/打开论文阅读器.command`。默认读取本仓库的 `reports/deep-reads/`（已被 git 忽略）；把精读成果所在目录写进 `config/kit.env` 的 `PAPER_READER_ROOTS`，或在网页左侧「管理来源」里添加文件夹。问答需要先 `codex login` 或 `claude auth login`。
 
+## 在手机 / 平板上使用
+
+推荐用 **Orca Mobile**：阅读器照常只在 Mac 上监听 `127.0.0.1`，你在 Mac 的 Orca 内置浏览器里打开它，手机通过 Orca Mobile 看到这个浏览器标签并远程操作。页面实际运行在 Mac 上，访问的仍是 `127.0.0.1`，所以阅读器不需要任何额外配置，也不需要把端口开放到局域网。
+
+下文标注了哪些是本机实测过的，哪些只来自 Orca 的命令行说明或 App 内代码、没有在真机上试过。
+
+### 前提
+
+- Mac 上 Orca 正在运行，阅读器已启动（`scripts/start-reader.sh`，默认 `http://127.0.0.1:18764/`）。
+- 手机上装好 Orca Mobile 并与这台 Mac 配对。安装渠道请以 Orca 官方说明为准，本文没有核实。
+- 网络：配对默认只在同一局域网或同一 tailnet 内可用；不在同一网络时用 Orca 中继（`--relay`），需要先在 Mac 上 `orca auth login`。
+
+### 配对（只做一次）
+
+以下命令和说明来自 `orca pair --help`（Orca 1.4.324）。本次验证**没有实际配对**，手机端界面未实测。
+
+```sh
+orca pair --mobile                      # 打印二维码和链接，用 Orca Mobile 扫码
+orca pair mobile                        # 或者：在 Orca 桌面端打开 设置 → Mobile，在屏幕上显示二维码
+orca pair --mobile --address <Mac 的 Tailscale IP>   # 手机通过 tailnet 连接时，指定要连的地址
+orca pair --mobile --relay              # 不在同一网络：走 Orca 中继（需先 orca auth login）
+orca pair devices                       # 查看已配对设备
+orca pair revoke <设备ID>               # 撤销某台设备
+```
+
+### 在手机上打开阅读器
+
+1. 在 Mac 上用 Orca 内置浏览器打开阅读器：`orca browser tab create --url http://127.0.0.1:18764/`，或者在 Orca 桌面端新建浏览器标签并输入这个地址。如果不知道端口，`orca ports --all` 能列出阅读器的监听端口（实测能列出 18764）。
+2. 在 Orca Mobile 里打开这个浏览器标签。手机上看到的是 Mac 上页面的实时画面，点按、滚动和文字输入会转发回 Mac 执行。依据：`orca browser tab create --help` 写明 headless 标签“no desktop or phone shows”，即普通浏览器标签会显示在配对的手机上；App 内代码对手机开放了新建标签、跳转、实时画面、鼠标/滚轮、文字输入、改视口等浏览器操作。**手机端实际操作未实测。**
+3. 让页面按手机尺寸排版：手机端会不会自动调整页面视口，未确认。可以在 Mac 上（或让 Orca 里的代理）执行 `orca browser viewport --width 390 --height 844 --mobile`，用完后 `orca browser viewport --reset` 恢复。这两条命令已实测：设为 mobile 视口后，页面切换为单栏布局，并按触屏样式显示。
+
+也可以全程在手机上通过 Orca 对话完成：打开学术专家机器人或任一代理会话，让它“在 orca-paper-reading-kit 里运行 `scripts/start-reader.sh`，再用 `orca browser tab create --url http://127.0.0.1:18764/` 打开”，然后在手机上打开这个标签。读论文、精读、出日报同样可以在对话里交给代理，skills 在 Mac 上执行。App 内代码对手机开放了打开机器人对话、给代理会话发消息、回应审批等操作，但这条流程**没有在手机上实测**。
+
+### 实测结果（手机 / 平板视口）
+
+在 Chrome 的设备模拟（iPhone 13、iPhone SE、Galaxy S8、iPad Mini 竖屏和横屏，开启触屏）和 Orca 内置浏览器的 390×844 mobile 视口中测试：
+
+- 窄屏（≤1030px）为单栏：书库、笔记/问答以覆盖层打开（左上、右上按钮），选中论文后自动回到 PDF；所有设备上都没有横向溢出。
+- PDF 渲染、翻页、缩放、适宽正常。
+- 在 PDF 里选中文字后，问答区显示“选区「…」”，并随问题一起发出。
+- 笔记可以编辑并保存，写入 Mac 上的 `note.md`；经 Orca 内置浏览器保存时，同源校验正常放行。
+- 问答可以发送并显示回答（测试用模拟回答；真实问答在 Mac 上调用 Codex / Claude CLI）。
+- 触屏（`pointer: coarse`）下，PDF 工具栏按钮放大到 40px 高，切换按钮和列表里的 ↗ 也加大；鼠标和触控板下的布局不变。Orca 的 mobile 视口同样按触屏处理。
+
+自动化测试：`cd paper-reader && python3 -B -m unittest discover -s tests -p mobile_smoke.py -v`（需要 Playwright 和 Chrome）。
+
+### 限制
+
+- 320px 宽的屏幕（如 iPhone SE 一代）上，PDF 工具栏会折成两行。
+- 手机上“适宽”的缩放约 37%–46%，正文偏小，需要用 + 放大。
+- 用手指长按选字无法自动化测试（测试里用脚本选中文字）。经 Orca Mobile 远程操作时，选区取决于手机端怎样转发拖动操作，未实测。
+- 「管理来源 → 添加文件夹」会在 Mac 屏幕上弹出 macOS 文件夹选择框，不在浏览器标签里，需要在 Mac 上操作。
+- 保存笔记请点“保存”按钮或等自动保存（⌘S 需要键盘）。
+- 问答会消耗 Mac 上 Codex / Claude 账户的额度。
+
+### 安全注意
+
+- 阅读器始终只监听 `127.0.0.1`，没有登录鉴权；手机经 Orca 的配对连接使用 Mac 上的浏览器标签，**不要**为了手机访问把阅读器端口开放到局域网。
+- 配对二维码和链接等同于访问凭据，不要截图外传。按 `orca pair --help` 的说明：没用过的邀请会一直有效，直到 `orca pair --mobile --rotate`；手机丢失时用 `orca pair revoke <设备ID>`。
+- 第一次网络配对会让原本只监听本机的 Orca 改为监听所有网卡（同样出自 `orca pair --help`）。只在可信网络里配对，或用 `--relay`。
+- 已配对的手机能给 Mac 上的代理发消息、操作 Orca 浏览器标签，而代理能在 Mac 上执行命令。只配对你自己的设备。
+
+### Orca Mobile 不可用时
+
+阅读器默认只接受 `Host` 为 `127.0.0.1:<端口>` 的请求（实测：换成其他 Host 返回 403）。所以经反向代理（例如 `tailscale serve`）用手机浏览器直接打开目前不可用。本仓库也不提供局域网直连模式：问答会调用 Mac 上的 CLI，而阅读器没有登录鉴权。如果确实需要，得另外增加“显式开启 + 访问口令 + 受信任来源”的配置，目前没有实现。
+
 ## 配置项
 
 | 名称 | 在哪里设置 | 作用 | 默认值 |
@@ -211,6 +278,7 @@ python3 tools/search_arxiv.py --queries tools/arxiv_queries.example.json --out .
 ```sh
 python3 -B -m unittest discover -s tests -v                              # skills 安装器 + wiki.py 入库流程（临时目录）
 (cd paper-reader && python3 -B -m unittest discover -s tests -p 'test_*.py')  # 阅读器后端与问答模块
+(cd paper-reader && python3 -B -m unittest discover -s tests -p mobile_smoke.py)  # 可选：手机/平板视口（需 Playwright + Chrome）
 scripts/install-skills.sh --check --target all
 scripts/secret-scan.sh
 ```

@@ -183,3 +183,8 @@ aside .action, .notice .action { color: var(--teal); padding: 6px; }
   width: 30px; height: 30px; display: grid; place-items: center; color: var(--soft);
 }
 .paper-item a:hover { color: var(--teal); background: #d2e7e1; }
+/* Touch screens: larger tap targets; mouse and trackpad layouts are unchanged. */
+@media (pointer: coarse) {
+  .segments button { min-height: 36px; }
+  .paper-item a { width: 38px; height: 38px; top: 3px; }
+}

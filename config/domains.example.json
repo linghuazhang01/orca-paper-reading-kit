@@ -1,0 +1,18 @@
+{
+  "timezone": "Asia/Shanghai",
+  "lookback_days": 7,
+  "domains": [
+    {
+      "name": "LLM pruning",
+      "enabled": true,
+      "groups": [["LLM", "large language model", "language model"], ["pruning", "sparsity", "structured pruning"]],
+      "scope": "仅模型剪枝与稀疏化本身是研究对象；排除只把剪枝当作 baseline 的工作。"
+    },
+    {
+      "name": "Agentic RL",
+      "enabled": true,
+      "groups": [["LLM agent", "agentic", "tool use"], ["reinforcement learning", "RLVR", "GRPO", "policy optimization"]],
+      "scope": "对 LLM 智能体做强化学习训练，且有具体奖励或环境；排除纯提示工程和纯评测。"
+    }
+  ]
+}

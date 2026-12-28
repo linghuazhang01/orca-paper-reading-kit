@@ -1,0 +1,4 @@
+# 只在运行可选的浏览器冒烟测试时需要（另需本机安装 Google Chrome）:
+#   python3 -m pip install -r paper-reader/requirements-dev.txt
+playwright
+pymupdf

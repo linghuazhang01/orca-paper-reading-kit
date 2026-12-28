@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "zotero": {
+      "command": "zotero-mcp",
+      "args": ["serve"],
+      "env": {
+        "ZOTERO_API_KEY": "<可选：Zotero Web API key，写入类工具需要；不用就删掉这一行>",
+        "ZOTERO_LIBRARY_ID": "<可选：Zotero 用户或群组 ID；不用就删掉这一行>",
+        "ZOTERO_LIBRARY_TYPE": "user"
+      }
+    },
+    "obsidian-vault": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["@bitbonsai/mcpvault@latest", "<你的 Obsidian 笔记库绝对路径>"],
+      "env": {}
+    },
+    "web": {
+      "command": "node",
+      "args": ["<本仓库绝对路径>/mcp/web-tools/index.mjs"],
+      "env": {
+        "SEARXNG_URL": "http://localhost:8080"
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+# 把需要的段落追加到 ~/.codex/config.toml（不要整份覆盖原文件）。
+# 尖括号里的值换成你自己的；不用写入功能时可删掉 API key 两行。
+
+[mcp_servers.zotero]
+command = "zotero-mcp"
+args = ["serve"]
+
+[mcp_servers.zotero.env]
+# 不设 ZOTERO_LOCAL 时先连本机 Zotero 桌面版（端口 23119），连不上再用 Web API。
+# ZOTERO_API_KEY = "<Zotero Web API key>"
+# ZOTERO_LIBRARY_ID = "<Zotero 用户或群组 ID>"
+# ZOTERO_LIBRARY_TYPE = "user"
+
+[mcp_servers.obsidian-vault]
+command = "npx"
+args = ["@bitbonsai/mcpvault@latest", "<你的 Obsidian 笔记库绝对路径>"]
+
+[mcp_servers.web]
+command = "node"
+args = ["<本仓库绝对路径>/mcp/web-tools/index.mjs"]
+
+[mcp_servers.web.env]
+SEARXNG_URL = "http://localhost:8080"

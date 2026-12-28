@@ -1,0 +1,42 @@
+# ---- 密钥与本机配置（只提交 *.example）----
+.env
+.env.*
+!*.example
+config/kit.env
+mcp/searxng/settings.yml
+mcp/*.local.*
+*.pem
+*.key
+*.p12
+cookies*
+credentials*
+auth.json
+.mcp.json
+
+# ---- 个人数据（不进仓库；只匹配仓库根目录，避免误伤 skills/research-wiki）----
+MEMORY.md
+memory/
+/reports/
+/research-wiki/
+/.research-staging/
+/search/
+/domains.json
+/research-settings.json
+*.pdf
+*.zip
+*.sqlite*
+*.db
+
+# ---- 缓存、依赖、临时文件 ----
+__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+paper-reader/temp/
+arxiv-search/
+raw/
+.DS_Store
+.kit-skills-*/

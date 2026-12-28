@@ -1,0 +1,146 @@
+.pv-reader {
+  --pv-accent: #176e61;
+  --pv-rule: #dbe2e3;
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  color-scheme: light;
+  background: #edf0f1;
+  color: #394751;
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.pv-reader [hidden] { display: none; }
+.pv-reader *, .pv-reader { box-sizing: border-box; }
+.pv-bar, .pv-search, .pv-bar > div {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.pv-bar, .pv-search {
+  justify-content: center;
+  flex: none;
+  flex-wrap: wrap;
+  padding: 6px;
+  border-bottom: 1px solid var(--pv-rule);
+  background: #fcfdfd;
+}
+.pv-bar > div + div {
+  border-left: 1px solid var(--pv-rule);
+  padding-left: 10px;
+  margin-left: 7px;
+}
+.pv-reader button, .pv-reader input {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 29px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 0 6px;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  box-shadow: none;
+}
+.pv-reader button { cursor: pointer; }
+.pv-reader button:disabled { cursor: default; opacity: .32; }
+.pv-reader button:enabled:hover { background: #e9eef0; }
+.pv-reader button:is([aria-pressed=true], [aria-expanded=true]) {
+  color: var(--pv-accent);
+  background: #e0f1ec;
+}
+.pv-reader input {
+  border-color: var(--pv-rule);
+  background: white;
+  width: 44px;
+  text-align: center;
+}
+.pv-reader :is(input, button):focus-visible {
+  outline: 2px solid var(--pv-accent);
+  outline-offset: 1px;
+}
+.pv-search input { text-align: left; flex: 1; min-width: 64px; max-width: 260px; }
+.pv-search output { min-width: 42px; text-align: center; color: #667781; }
+.pv-scale { text-align: center; min-width: 39px; }
+.pv-count { white-space: nowrap; color: #667781; }
+.pv-status:not(:empty) { margin: auto; padding: 16px; }
+.pv-reader:has(.pv-status:not(:empty)) .pv-scroll { display: none; }
+@container (max-width: 380px) {
+  .pv-bar > div + div { border: 0; margin: 0; padding: 0; }
+  .pv-reader button { padding: 0 4px; }
+  .pv-bar, .pv-bar > div { gap: 1px; }
+  .pv-reader .pv-bar input { width: 36px; }
+}
+.pv-scroll {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 12px;
+  overflow: auto;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  outline-offset: -2px;
+}
+.pv-page {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0 auto;
+  color: #58676e;
+  background: white;
+  box-shadow: 0 1px 4px #1a2d3b24;
+}
+.pv-page + .pv-page { margin-top: 12px; }
+.pv-page canvas { display: block; width: 100%; height: 100%; }
+.pv-marks, .pv-text { position: absolute; inset: 0; }
+.pv-marks { pointer-events: none; mix-blend-mode: multiply; }
+.pv-marks i { position: absolute; background: #ffde585f; }
+.pv-marks .pv-active { background: #ffa737a6; }
+
+/* Text metrics adapted from Mozilla PDF.js web/pdf_viewer.css (Apache-2.0,
+   see vendor/pdfjs/LICENSE). Keep in sync with the vendored TextLayer. */
+.pv-text {
+  --scale-round-x: 1px;
+  --scale-round-y: 1px;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+  text-align: initial;
+  overflow: clip;
+  line-height: 1;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  caret-color: CanvasText;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.pv-text :is(span, br) {
+  --font-height: 0;
+  --scale-x: 1;
+  --rotate: 0deg;
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0 0;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+.pv-text [role=img] { user-select: none; }
+.pv-text ::selection { background: #3293de50; }
+.pv-text br::selection { background: transparent; }
+.pv-text[data-main-rotation="90"] { transform: rotate(90deg) translateY(-100%); }
+.pv-text[data-main-rotation="180"] { transform: rotate(180deg) translate(-100%, -100%); }
+.pv-text[data-main-rotation="270"] { transform: rotate(270deg) translateX(-100%); }

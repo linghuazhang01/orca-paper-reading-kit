@@ -1,0 +1,13 @@
+{
+  "agentic-rl": {
+    "terms": ["\"agentic reinforcement learning\"", "\"agentic RL\""],
+    "and": null
+  },
+  "harness-evo": {
+    "terms": ["\"harness evolution\"", "\"harness optimization\"", "\"meta-harness\""]
+  },
+  "memory-evo": {
+    "terms": ["\"self-evolving memory\"", "\"memory evolution\""],
+    "and": "agent"
+  }
+}

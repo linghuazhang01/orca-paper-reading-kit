@@ -1,0 +1,18 @@
+# 复制为 settings.yml 后使用（settings.yml 已在 .gitignore 中）。
+# secret_key 必须换成你自己的随机值，例如: openssl rand -hex 32
+use_default_settings: true
+general:
+  instance_name: "Local SearXNG"
+search:
+  safe_search: 0
+  autocomplete: ""
+  default_lang: "auto"
+  formats:
+    - html
+    - json   # web-tools MCP 需要 JSON 输出
+server:
+  secret_key: "<换成 openssl rand -hex 32 的输出>"
+  port: 8080
+  bind_address: "0.0.0.0"
+ui:
+  static_use_hash: true

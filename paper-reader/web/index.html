@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>论文书房</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body data-panel="reader">
+  <header class="mast">
+    <div class="brand">
+      <button id="toggle-library" aria-label="切换书库" title="切换书库" aria-controls="library" data-icon="left"></button>
+      <svg class="logo" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+        <path d="M2 5Q9 4 15 9v19Q10 24 2 24zM18 9q6-5 12-4v19q-7 0-12 4z"/>
+        <path d="M18 4 26 1v2l-8 4z" opacity=".7"/>
+      </svg>
+      <strong>论文书房</strong>
+    </div>
+    <h1 id="title">正在读取书库…</h1>
+    <button id="unsaved" hidden></button>
+    <div id="files" class="segments" role="group" aria-label="文档">
+      <button data-file="report.pdf" disabled>精读</button>
+      <button data-file="source.pdf" disabled>原文</button>
+    </div>
+    <button id="toggle-desk" aria-label="切换笔记与问答" title="切换笔记与问答" aria-controls="desk" data-icon="right"></button>
+  </header>
+  <main>
+    <aside id="library" aria-label="论文书库">
+      <div class="row"><h2>书库</h2><span id="count" class="muted"></span></div>
+      <div id="source-tools" hidden>
+        <select id="source-filter" aria-label="按来源筛选"></select>
+        <button id="manage-sources" class="action" aria-haspopup="dialog">管理来源</button>
+      </div>
+      <dialog id="sources" aria-labelledby="source-heading">
+        <div class="row"><h2 id="source-heading">管理来源</h2><button id="close-sources">关闭</button></div>
+        <p class="muted">仅添加信任的论文文件夹。移除来源会保留磁盘上的 PDF 和笔记。</p>
+        <div id="source-list"></div>
+        <div class="row">
+          <button id="add-source">添加文件夹</button>
+          <button id="refresh-sources" class="action">刷新全部来源</button>
+        </div>
+        <div id="source-status" role="status"></div>
+      </dialog>
+      <label class="search" data-icon="search">
+        <input type="search" id="query" placeholder="搜索标题、编号或文件名" aria-label="搜索标题、编号或文件名">
+      </label>
+      <nav id="papers" aria-label="论文列表"></nav>
+    </aside>
+    <section id="reader" aria-label="文档阅读区">
+      <div id="viewer"></div>
+      <div id="notice" class="notice" role="status" hidden></div>
+    </section>
+    <aside id="desk" aria-label="笔记与问答">
+      <div class="tabs">
+        <button id="tab-note" data-icon="note" aria-pressed="true">笔记</button>
+        <button id="tab-chat" data-icon="chat" aria-pressed="false">问答</button>
+      </div>
+      <section id="notes">
+        <div class="row tools">
+          <div class="segments">
+            <button id="edit" aria-pressed="true">编辑</button>
+            <button id="preview" aria-pressed="false">预览</button>
+          </div>
+          <button id="save" data-icon="save" title="保存 (⌘ S / Ctrl S)" disabled>保存</button>
+        </div>
+        <div id="problem" class="message" role="alert" hidden></div>
+        <textarea id="editor" aria-label="Markdown 笔记" placeholder="写下阅读笔记…&#10;&#10;精读与原文共用 Markdown 笔记。" spellcheck="false" disabled></textarea>
+        <article id="render" class="prose" hidden></article>
+        <footer class="row">
+          <span id="status" role="status">等待打开论文</span>
+          <span id="length" class="muted"></span>
+        </footer>
+      </section>
+      <section id="chat" hidden>
+        <div id="messages" aria-live="polite"></div>
+        <form id="ask">
+          <div id="context" data-icon="page"><span></span></div>
+          <textarea id="question" rows="3" aria-label="提问" placeholder="针对论文提问或追问…" maxlength="2000"></textarea>
+          <div id="model-controls" role="group" aria-label="问答设置" hidden>
+            <select id="model" aria-label="模型"></select>
+            <div class="row">
+              <label>推理强度 <select id="effort"></select></label>
+              <label><input id="fast" type="checkbox"> Fast</label>
+            </div>
+          </div>
+          <div id="model-status" role="status">正在读取模型列表…</div>
+          <div class="row">
+            <span class="muted" id="destination" aria-live="polite"></span>
+            <button class="primary" id="send" title="发送 (⌘ / Ctrl + Enter)" disabled>发送</button>
+          </div>
+        </form>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "web-tools-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.mjs",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "undici": "^7.24.7"
+  }
+}

@@ -1,0 +1,19 @@
+# 本地 SearXNG 搜索服务，供 mcp/web-tools 的 web_search_free 使用。
+# 用法: cp settings.yml.example settings.yml，改好 secret_key，然后 docker compose up -d
+services:
+  searxng:
+    image: searxng/searxng:latest
+    container_name: searxng
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./settings.yml:/etc/searxng/settings.yml:ro
+    environment:
+      - SEARXNG_BASE_URL=http://localhost:8080/
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETGID
+      - SETUID

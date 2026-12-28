@@ -1,0 +1,5 @@
+# 阅读器运行时只用 Python 3.9+ 标准库，以及仓库自带的 PDF.js（web/vendor/pdfjs），无需 pip install。
+#
+# 可选的系统工具:
+#   pdftotext（brew install poppler）  问答时在本地检索相关页
+#   codex / claude CLI                  问答功能（需各自登录）

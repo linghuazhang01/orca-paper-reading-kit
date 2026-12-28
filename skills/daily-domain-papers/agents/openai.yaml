@@ -1,0 +1,4 @@
+interface:
+  display_name: "每日论文简报"
+  short_description: "按订阅检索新论文、去重并生成中文简报"
+  default_prompt: "使用 $daily-domain-papers 读取我的订阅并生成今天的中文论文简报。"

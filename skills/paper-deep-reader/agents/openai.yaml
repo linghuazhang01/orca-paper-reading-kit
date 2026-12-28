@@ -1,0 +1,4 @@
+interface:
+  display_name: "论文精读"
+  short_description: "结合原文图表、公式和实例逐篇精读"
+  default_prompt: "使用 $paper-deep-reader 精读我指定的论文，核验实验并交付中文报告。"
